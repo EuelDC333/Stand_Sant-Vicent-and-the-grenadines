@@ -1,5 +1,10 @@
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#002674">
+<link rel="icon" type="image/svg+xml" href="./icon.svg">
+<link rel="apple-touch-icon" href="./icon.svg">
+  
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -1964,5 +1969,37 @@
       document.getElementById('share-url-input').value = window.location.href;
     };
   </script>
+  <button id="pwa-install-btn" style="display:none; position:fixed; bottom:84px; right:16px; z-index:9999; background:#002674; color:#FCD116; border:2px solid #FCD116; padding:10px 16px; border-radius:999px; font-weight:700; font-size:14px; box-shadow:0 6px 18px rgba(0,0,0,0.28); cursor:pointer;">
+  📲 Instalar App
+</button>
+
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').catch((err) => console.log('SW error:', err));
+    });
+  }
+
+  let deferredPrompt;
+  const installBtn = document.getElementById('pwa-install-btn');
+
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    installBtn.style.display = 'block';
+  });
+
+  installBtn.addEventListener('click', async () => {
+    if (!deferredPrompt) return;
+    deferredPrompt.prompt();
+    const { outcome } = await deferredPrompt.userChoice;
+    if (outcome === 'accepted') installBtn.style.display = 'none';
+    deferredPrompt = null;
+  });
+
+  window.addEventListener('appinstalled', () => {
+    installBtn.style.display = 'none';
+  });
+</script>
 </body>
 </html>
