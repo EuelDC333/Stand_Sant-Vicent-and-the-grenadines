@@ -1,0 +1,1968 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Saint Vincent and the Grenadines • Nov 28 Cultural Expo</title>
+
+  <!-- Google Font: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            svgBlue: '#0072C6',
+            svgBlueDeep: '#004E8C',
+            svgYellow: '#FCD116',
+            svgGreen: '#009E60',
+            svgGreenDeep: '#007546',
+            islandPaper: '#FAF9F5',
+            islandSand: '#F2EFE6',
+            qrCyan: '#00C8F8',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Base typography & smooth mobile rendering */
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #FAF9F5;
+      color: #1E293B;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Entrance animations for cards and modals */
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-fade-up {
+      animation: fadeSlideUp 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Confetti celebration canvas */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 70;
+    }
+
+    /* Hide scrollbar for clean horizontal mobile category pills */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Custom styling for Build the Flag game slots */
+    .flag-slot {
+      transition: transform 0.16s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .flag-slot:active {
+      transform: scale(0.92);
+    }
+
+    /* Game action buttons tactile polish */
+    .game-btn {
+      transition: transform 0.15s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+    .game-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* Smooth accordion chevron rotation */
+    .chevron-icon {
+      transition: transform 0.22s ease;
+    }
+    .chevron-open {
+      transform: rotate(180deg);
+    }
+
+    /* Clean print styling */
+    @media print {
+      header, nav, #games, #download, #creator, #qr-modal, #toast-box {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+      }
+    }
+  </style>
+</head>
+<body class="pb-24 md:pb-0 selection:bg-svgYellow/50 selection:text-svgBlueDeep">
+
+  <!-- Full-Screen Responsive Canvas for Victory Confetti -->
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Custom Non-Blocking Toast Notification (replaces alert()) -->
+  <div id="toast-box" role="status" aria-live="polite" class="fixed top-20 left-4 right-4 md:left-auto md:right-6 md:w-80 z-60 pointer-events-none transition-all duration-300 opacity-0 -translate-y-3">
+    <div class="bg-slate-900/95 backdrop-blur-md text-white text-sm font-semibold px-4 py-3.5 rounded-2xl shadow-2xl border border-white/10 flex items-center gap-3">
+      <span id="toast-icon" class="text-lg flex-shrink-0">✨</span>
+      <span id="toast-msg" class="leading-snug">Notification</span>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       STICKY TOP HEADER (Brand, Desktop Nav & EN/ES Language Toggle)
+       ========================================================================= -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
+      <!-- Brand Logo with Inline SVG Flag -->
+      <a href="#hero" class="flex items-center gap-2.5 group focus:outline-none">
+        <svg class="w-10 h-6 rounded-md shadow-sm ring-1 ring-slate-200 flex-shrink-0" viewBox="0 0 90 60" aria-label="Saint Vincent and the Grenadines Flag">
+          <rect x="0" y="0" width="22.5" height="60" fill="#0072C6" />
+          <rect x="22.5" y="0" width="45" height="60" fill="#FCD116" />
+          <rect x="67.5" y="0" width="22.5" height="60" fill="#009E60" />
+          <!-- Three Green Diamonds in V-shape -->
+          <polygon points="36,15 42,26 36,37 30,26" fill="#009E60" />
+          <polygon points="54,15 60,26 54,37 48,26" fill="#009E60" />
+          <polygon points="45,29 51,40 45,51 39,40" fill="#009E60" />
+        </svg>
+        <div class="leading-tight">
+          <span class="block text-sm font-black text-svgBlueDeep tracking-tight group-hover:text-svgGreen transition">SVG Expo</span>
+          <span class="block text-[11px] font-semibold text-slate-500 hidden sm:block" data-i18n="headerTag">Nov 28 • Cultural Booth</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden md:flex items-center gap-1 text-sm font-bold text-slate-600" aria-label="Desktop Navigation">
+        <a href="#explore" class="px-3.5 py-2 rounded-xl hover:bg-svgBlue/10 hover:text-svgBlue transition" data-i18n="navExplore">Explore</a>
+        <a href="#games" class="px-3.5 py-2 rounded-xl hover:bg-svgGreen/10 hover:text-svgGreen transition" data-i18n="navGames">Games</a>
+        <a href="#download" class="px-3.5 py-2 rounded-xl hover:bg-svgYellow/25 hover:text-slate-900 transition" data-i18n="navDownload">Download</a>
+        <button type="button" onclick="openQrModal('visitantes')" class="ml-1 px-4 py-2 rounded-xl bg-qrCyan/15 text-sky-700 hover:bg-qrCyan hover:text-white transition flex items-center gap-1.5">
+          <span>📱</span>
+          <span data-i18n="navMyQr">My QR</span>
+        </button>
+      </nav>
+
+      <!-- EN / ES Language Switcher -->
+      <div class="flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200/90" role="group" aria-label="Language toggle">
+        <button type="button" id="lang-btn-en" onclick="setLanguage('en')" class="px-3 py-1.5 text-xs font-extrabold rounded-lg transition bg-svgBlue text-white shadow-sm">
+          EN
+        </button>
+        <button type="button" id="lang-btn-es" onclick="setLanguage('es')" class="px-3 py-1.5 text-xs font-extrabold rounded-lg transition text-slate-600 hover:text-svgBlue">
+          ES
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       SECTION 1: HERO BANNER
+       ========================================================================= -->
+  <section id="hero" class="relative overflow-hidden bg-gradient-to-br from-svgBlue via-[#005FA8] to-svgGreen text-white">
+    <!-- Subtle Tropical & Three-Diamond Background SVG Motif -->
+    <div class="absolute inset-0 pointer-events-none opacity-15">
+      <svg class="w-full h-full" viewBox="0 0 900 520" preserveAspectRatio="none" aria-hidden="true">
+        <circle cx="800" cy="70" r="190" fill="#FCD116" />
+        <circle cx="70" cy="450" r="150" fill="#FCD116" />
+        <g transform="translate(620, 210) scale(1.7)" fill="#FFFFFF">
+          <polygon points="24,0 38,25 24,50 10,25" />
+          <polygon points="66,0 80,25 66,50 52,25" />
+          <polygon points="45,32 59,57 45,82 31,57" />
+        </g>
+      </svg>
+    </div>
+
+    <div class="relative max-w-5xl mx-auto px-4 pt-9 pb-14 md:pt-14 md:pb-20">
+      <div class="grid md:grid-cols-12 gap-8 items-center">
+        <!-- Hero Text Content -->
+        <div class="md:col-span-7 space-y-5 text-center md:text-left">
+          <div class="inline-flex items-center gap-2 bg-white/15 backdrop-blur-sm border border-white/25 px-3.5 py-1.5 rounded-full text-xs font-extrabold tracking-wide text-svgYellow">
+            <svg class="w-4 h-4" viewBox="0 0 36 36" aria-hidden="true">
+              <polygon points="12,4 17,13 12,22 7,13" fill="#FCD116" />
+              <polygon points="24,4 29,13 24,22 19,13" fill="#FCD116" />
+              <polygon points="18,14 23,23 18,32 13,23" fill="#FCD116" />
+            </svg>
+            <span data-i18n="heroPill">GEMS OF THE ANTILLES • CARIBBEAN EXPO</span>
+          </div>
+
+          <h1 class="text-3xl sm:text-5xl font-black tracking-tight leading-[1.08]" data-i18n="heroTitle">
+            Saint Vincent and the Grenadines
+          </h1>
+
+          <p class="text-base sm:text-lg text-sky-50 font-semibold max-w-xl mx-auto md:mx-0" data-i18n="heroSubtitle">
+            Pax et Justitia • Peace and Justice — November 28 Expo
+          </p>
+
+          <!-- Quick Stat Chips -->
+          <div class="flex flex-wrap items-center justify-center md:justify-start gap-2 pt-1">
+            <span class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-2xl bg-black/20 backdrop-blur-sm border border-white/20 text-xs sm:text-sm font-bold text-white">
+              <span>🏝️</span>
+              <span data-i18n="chipIslands">32 Islands & Cays</span>
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-2xl bg-black/20 backdrop-blur-sm border border-white/20 text-xs sm:text-sm font-bold text-white">
+              <span>📅</span>
+              <span data-i18n="chipIndep">Independence: Oct 27, 1979</span>
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-2xl bg-black/20 backdrop-blur-sm border border-white/20 text-xs sm:text-sm font-bold text-white">
+              <span>🦜</span>
+              <span data-i18n="chipBird">National Bird: St. Vincent Parrot</span>
+            </span>
+          </div>
+
+          <!-- Primary Hero CTAs -->
+          <div class="flex flex-col sm:flex-row items-center justify-center md:justify-start gap-3 pt-2">
+            <a href="#explore" class="game-btn w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-svgYellow text-slate-900 font-extrabold text-sm shadow-lg shadow-black/20 hover:bg-yellow-300 flex items-center justify-center gap-2">
+              <span>🧭</span>
+              <span data-i18n="heroBtnExplore">Explore the Booth</span>
+            </a>
+            <a href="#games" class="game-btn w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-white/15 backdrop-blur-sm border border-white/30 text-white font-bold text-sm hover:bg-white/25 flex items-center justify-center gap-2">
+              <span>🏆</span>
+              <span data-i18n="heroBtnGames">Play & Win a Card!</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Hero Flag Showcase Card -->
+        <div class="md:col-span-5">
+          <div class="bg-white/12 backdrop-blur-md border border-white/25 rounded-3xl p-4 sm:p-5 shadow-2xl">
+            <div class="rounded-2xl overflow-hidden shadow-lg ring-2 ring-white/30">
+              <svg class="w-full h-auto block" viewBox="0 0 300 180" aria-label="Official Flag of Saint Vincent and the Grenadines">
+                <rect x="0" y="0" width="75" height="180" fill="#0072C6" />
+                <rect x="75" y="0" width="150" height="180" fill="#FCD116" />
+                <rect x="225" y="0" width="75" height="180" fill="#009E60" />
+                <polygon points="122,42 142,78 122,114 102,78" fill="#009E60" />
+                <polygon points="178,42 198,78 178,114 158,78" fill="#009E60" />
+                <polygon points="150,86 170,122 150,158 130,122" fill="#009E60" />
+              </svg>
+            </div>
+            <div class="mt-4 flex items-center justify-between text-xs text-sky-50 font-semibold px-1">
+              <span class="flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-svgYellow inline-block"></span>
+                <span data-i18n="flagLegend">3 Diamonds = Gems of the Antilles</span>
+              </span>
+              <span class="font-extrabold text-svgYellow">1985</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Smooth Tropical Wave Separator -->
+    <div class="w-full overflow-hidden leading-none">
+      <svg class="relative block w-full h-8 sm:h-12" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V120H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" fill="#FAF9F5"></path>
+      </svg>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       SECTION 2: EXPLORE SECTION (4 CATEGORY TABS & EXPANDABLE FACT CARDS)
+       ========================================================================= -->
+  <section id="explore" class="max-w-5xl mx-auto px-4 py-10 md:py-14">
+    <div class="text-center max-w-2xl mx-auto mb-7">
+      <div class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-widest text-svgGreen bg-svgGreen/10 px-3 py-1 rounded-full mb-2">
+        <span>♦ ♦ ♦</span>
+        <span data-i18n="exploreTag">INTERACTIVE LAPBOOK</span>
+      </div>
+      <h2 class="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight" data-i18n="exploreTitle">
+        Explore the Islands
+      </h2>
+      <p class="text-sm sm:text-base text-slate-600 mt-2" data-i18n="exploreSubtitle">
+        Choose a category and tap any card to expand fun facts straight from our November 28 booth.
+      </p>
+    </div>
+
+    <!-- Category Tabs -->
+    <div class="flex gap-2 overflow-x-auto no-scrollbar pb-2 mb-6 sm:justify-center" role="tablist" aria-label="Explore Categories">
+      <button type="button" role="tab" id="tab-history" onclick="switchExploreTab('history')" class="explore-tab flex-shrink-0 px-4 py-3 rounded-2xl text-sm font-bold flex items-center gap-2 transition shadow-sm bg-svgBlue text-white">
+        <span>📜</span>
+        <span data-i18n="tabHistory">History & Independence</span>
+      </button>
+      <button type="button" role="tab" id="tab-geography" onclick="switchExploreTab('geography')" class="explore-tab flex-shrink-0 px-4 py-3 rounded-2xl text-sm font-bold flex items-center gap-2 transition bg-white text-slate-700 border border-slate-200 hover:border-svgBlue">
+        <span>🌋</span>
+        <span data-i18n="tabGeography">Geography & Islands</span>
+      </button>
+      <button type="button" role="tab" id="tab-wildlife" onclick="switchExploreTab('wildlife')" class="explore-tab flex-shrink-0 px-4 py-3 rounded-2xl text-sm font-bold flex items-center gap-2 transition bg-white text-slate-700 border border-slate-200 hover:border-svgGreen">
+        <span>🦜</span>
+        <span data-i18n="tabWildlife">Wildlife & Conservation</span>
+      </button>
+      <button type="button" role="tab" id="tab-culture" onclick="switchExploreTab('culture')" class="explore-tab flex-shrink-0 px-4 py-3 rounded-2xl text-sm font-bold flex items-center gap-2 transition bg-white text-slate-700 border border-slate-200 hover:border-amber-400">
+        <span>🥥</span>
+        <span data-i18n="tabCulture">Culture & Flavors</span>
+      </button>
+    </div>
+
+    <!-- Expandable Fact Cards Grid -->
+    <div id="explore-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 animate-fade-up">
+      <!-- Dynamically rendered by JavaScript -->
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       SECTION 3: INTERACTIVE GAMES SECTION (2 FAST BOOTH MINI-GAMES)
+       ========================================================================= -->
+  <section id="games" class="bg-islandSand border-y border-amber-200/70 py-12 md:py-16">
+    <div class="max-w-4xl mx-auto px-4">
+      <div class="text-center max-w-2xl mx-auto mb-7">
+        <span class="inline-block text-xs font-extrabold uppercase tracking-widest text-svgBlueDeep bg-svgYellow/60 px-3.5 py-1 rounded-full mb-2" data-i18n="gamesTag">
+          BOOTH CHALLENGES
+        </span>
+        <h2 class="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight" data-i18n="gamesTitle">
+          Play & Win a Reminder Card!
+        </h2>
+        <p class="text-sm sm:text-base text-slate-600 mt-2" data-i18n="gamesSubtitle">
+          Score 4/6 or higher in Caribbean Trivia, or build the flag before the 15-second timer hits zero!
+        </p>
+      </div>
+
+      <!-- Mini-Game Selector Pills -->
+      <div class="grid grid-cols-2 gap-3 max-w-md mx-auto mb-6">
+        <button type="button" id="game-tab-trivia" onclick="switchGame('trivia')" class="game-btn p-3.5 rounded-2xl font-extrabold text-sm flex items-center justify-center gap-2 bg-svgBlue text-white shadow-md">
+          <span>🧠</span>
+          <span data-i18n="gameTriviaTab">Caribbean Trivia</span>
+        </button>
+        <button type="button" id="game-tab-flag" onclick="switchGame('flag')" class="game-btn p-3.5 rounded-2xl font-extrabold text-sm flex items-center justify-center gap-2 bg-white text-slate-700 border border-slate-200 hover:border-svgGreen">
+          <span>🇻🇨</span>
+          <span data-i18n="gameFlagTab">Build the Flag</span>
+        </button>
+      </div>
+
+      <!-- Main Game Card -->
+      <div class="bg-white rounded-3xl shadow-xl border border-slate-200/80 p-5 sm:p-8">
+
+        <!-- GAME 1: CARIBBEAN TRIVIA (6 QUESTIONS) -->
+        <div id="panel-trivia">
+          <!-- Progress Bar & Score -->
+          <div class="flex items-center justify-between gap-4 mb-3">
+            <span id="trivia-counter" class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Question 1 / 6</span>
+            <span id="trivia-score-pill" class="text-xs font-extrabold bg-svgGreen/10 text-svgGreenDeep px-3 py-1 rounded-full">Score: 0 / 6</span>
+          </div>
+          <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden mb-6">
+            <div id="trivia-bar" class="h-full bg-gradient-to-r from-svgBlue via-svgYellow to-svgGreen transition-all duration-300" style="width: 16.6%"></div>
+          </div>
+
+          <!-- Active Question View -->
+          <div id="trivia-play-view">
+            <h3 id="trivia-q-text" class="text-lg sm:text-xl font-extrabold text-slate-900 mb-5 leading-snug"></h3>
+            <div id="trivia-options" class="grid gap-3"></div>
+
+            <!-- Feedback Banner -->
+            <div id="trivia-feedback" class="hidden mt-5 p-4 rounded-2xl text-sm font-semibold"></div>
+
+            <!-- Next Button -->
+            <div class="mt-5 flex justify-end">
+              <button type="button" id="trivia-next-btn" onclick="nextTrivia()" class="game-btn hidden px-6 py-3 rounded-2xl bg-svgBlue text-white font-extrabold text-sm hover:bg-svgBlueDeep shadow-md">
+                <span data-i18n="btnNext">Next Question →</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Trivia Results & Victory Screen -->
+          <div id="trivia-result-view" class="hidden text-center py-4 space-y-5 animate-fade-up">
+            <div id="trivia-result-emoji" class="text-6xl">🏆</div>
+            <div>
+              <h3 id="trivia-result-score" class="text-2xl sm:text-3xl font-black text-slate-900"></h3>
+              <p id="trivia-result-msg" class="text-sm sm:text-base text-slate-600 mt-1 max-w-md mx-auto"></p>
+            </div>
+
+            <!-- Victory Badge: Show to Emmanuel -->
+            <div id="trivia-victory-card" class="hidden bg-gradient-to-r from-svgBlue via-[#005FA8] to-svgGreen text-white rounded-3xl p-5 max-w-md mx-auto shadow-xl border-2 border-svgYellow">
+              <div class="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-widest text-svgYellow bg-black/20 px-3 py-1 rounded-full mb-2" data-i18n="winBadgeLabel">
+                OFFICIAL EXPO WINNER
+              </div>
+              <div class="text-xl sm:text-2xl font-black tracking-tight" data-i18n="winShowEmmanuel">
+                🎉 Show to Emmanuel to Win a Card!
+              </div>
+              <p class="text-xs sm:text-sm text-sky-100 mt-1.5" data-i18n="winSubtext">
+                Present this victory screen at the Saint Vincent & the Grenadines booth to claim your Reminder Card.
+              </p>
+            </div>
+
+            <button type="button" onclick="resetTrivia()" class="game-btn px-6 py-3.5 rounded-2xl bg-svgYellow text-slate-900 font-extrabold text-sm hover:bg-yellow-300 shadow-md">
+              <span data-i18n="btnPlayAgain">Play Again 🔄</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- GAME 2: BUILD THE FLAG (15-SECOND CHALLENGE) -->
+        <div id="panel-flag" class="hidden">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div>
+              <h3 class="text-lg sm:text-xl font-black text-slate-900" data-i18n="flagGameTitle">Build the Flag!</h3>
+              <p class="text-xs sm:text-sm text-slate-600" data-i18n="flagGameDesc">
+                Place the 3 green diamonds into the iconic V-shape before 15 seconds run out.
+              </p>
+            </div>
+            <div class="flex items-center gap-2">
+              <div id="flag-timer-pill" class="bg-svgBlue text-svgYellow font-black text-base px-4 py-2 rounded-2xl shadow-sm min-w-[80px] text-center">
+                ⏱ <span id="flag-timer">15</span>s
+              </div>
+              <button type="button" onclick="startFlagGame()" class="game-btn px-4 py-2.5 rounded-2xl bg-svgGreen text-white font-extrabold text-xs sm:text-sm hover:bg-svgGreenDeep shadow-sm">
+                <span data-i18n="flagBtnStart">Start / Reset</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Remaining Diamonds Indicator -->
+          <div class="flex items-center justify-center gap-2 mb-4">
+            <span class="text-xs font-bold text-slate-500" data-i18n="flagRemainingLabel">Diamonds placed:</span>
+            <span id="flag-placed-count" class="text-xs font-black px-2.5 py-1 rounded-full bg-svgGreen/15 text-svgGreenDeep">0 / 3</span>
+          </div>
+
+          <!-- Interactive Saint Vincent & the Grenadines Flag Board -->
+          <div class="max-w-lg mx-auto my-4 rounded-2xl overflow-hidden shadow-lg ring-4 ring-slate-100 flex aspect-[5/3] select-none">
+            <!-- Left Blue Stripe -->
+            <div class="w-1/4 bg-svgBlue h-full"></div>
+
+            <!-- Center Yellow Stripe with 6 Tappable Diamond Positions (3x2) -->
+            <!-- Correct V-shape slots: 0 (Top-Left), 2 (Top-Right), 4 (Bottom-Center) -->
+            <div id="flag-grid" class="w-1/2 bg-svgYellow h-full p-2.5 sm:p-4 grid grid-cols-3 grid-rows-2 gap-2 sm:gap-3 place-items-center">
+              <button type="button" onclick="tapFlagSlot(0)" data-slot="0" class="flag-slot w-12 h-14 sm:w-14 sm:h-16 rounded-xl border-2 border-dashed border-svgBlue/35 bg-white/35 flex items-center justify-center hover:bg-white/60" aria-label="Top Left Slot"></button>
+              <button type="button" onclick="tapFlagSlot(1)" data-slot="1" class="flag-slot w-12 h-14 sm:w-14 sm:h-16 rounded-xl border-2 border-dashed border-svgBlue/35 bg-white/35 flex items-center justify-center hover:bg-white/60" aria-label="Top Center Slot"></button>
+              <button type="button" onclick="tapFlagSlot(2)" data-slot="2" class="flag-slot w-12 h-14 sm:w-14 sm:h-16 rounded-xl border-2 border-dashed border-svgBlue/35 bg-white/35 flex items-center justify-center hover:bg-white/60" aria-label="Top Right Slot"></button>
+              <button type="button" onclick="tapFlagSlot(3)" data-slot="3" class="flag-slot w-12 h-14 sm:w-14 sm:h-16 rounded-xl border-2 border-dashed border-svgBlue/35 bg-white/35 flex items-center justify-center hover:bg-white/60" aria-label="Bottom Left Slot"></button>
+              <button type="button" onclick="tapFlagSlot(4)" data-slot="4" class="flag-slot w-12 h-14 sm:w-14 sm:h-16 rounded-xl border-2 border-dashed border-svgBlue/35 bg-white/35 flex items-center justify-center hover:bg-white/60" aria-label="Bottom Center Slot"></button>
+              <button type="button" onclick="tapFlagSlot(5)" data-slot="5" class="flag-slot w-12 h-14 sm:w-14 sm:h-16 rounded-xl border-2 border-dashed border-svgBlue/35 bg-white/35 flex items-center justify-center hover:bg-white/60" aria-label="Bottom Right Slot"></button>
+            </div>
+
+            <!-- Right Green Stripe -->
+            <div class="w-1/4 bg-svgGreen h-full"></div>
+          </div>
+
+          <!-- Flag Status & Victory Banner -->
+          <div class="text-center space-y-4 mt-4">
+            <p id="flag-status" class="text-sm font-bold text-slate-600" data-i18n="flagPrompt">
+              Tap 3 spots on the yellow band to form the V-shape!
+            </p>
+
+            <div id="flag-victory-card" class="hidden bg-gradient-to-r from-svgBlue via-[#005FA8] to-svgGreen text-white rounded-3xl p-5 max-w-md mx-auto shadow-xl border-2 border-svgYellow animate-fade-up">
+              <div class="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-widest text-svgYellow bg-black/20 px-3 py-1 rounded-full mb-2" data-i18n="flagPerfectTag">
+                PERFECT V-SHAPE!
+              </div>
+              <div class="text-xl font-black tracking-tight" data-i18n="winShowEmmanuel">
+                🎉 Show to Emmanuel to Win a Card!
+              </div>
+              <p class="text-xs sm:text-sm text-sky-100 mt-1" data-i18n="winSubtext">
+                Present this victory screen at the Saint Vincent & the Grenadines booth to claim your Reminder Card.
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       SECTION 4: DOWNLOAD INFORMATION SECTION
+       ========================================================================= -->
+  <section id="download" class="max-w-5xl mx-auto px-4 py-12 md:py-16">
+    <div class="bg-gradient-to-br from-svgBlueDeep via-svgBlue to-[#00599E] text-white rounded-3xl p-6 sm:p-10 shadow-xl relative overflow-hidden">
+      <!-- Decorative SVG Diamonds -->
+      <svg class="absolute -right-6 -bottom-6 w-44 h-44 opacity-10 pointer-events-none" viewBox="0 0 100 100" aria-hidden="true">
+        <polygon points="32,12 46,36 32,60 18,36" fill="#FCD116" />
+        <polygon points="68,12 82,36 68,60 54,36" fill="#FCD116" />
+        <polygon points="50,40 64,64 50,88 36,64" fill="#FCD116" />
+      </svg>
+
+      <div class="relative grid md:grid-cols-12 gap-6 items-center">
+        <div class="md:col-span-7 space-y-2.5 text-center md:text-left">
+          <span class="inline-block text-xs font-extrabold uppercase tracking-widest bg-svgYellow/20 text-svgYellow px-3 py-1 rounded-full" data-i18n="dlTag">
+            FREE BOOTH GUIDE
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-black tracking-tight" data-i18n="dlTitle">
+            Download the Expo Guide
+          </h2>
+          <p class="text-sm sm:text-base text-sky-100 leading-relaxed" data-i18n="dlDesc">
+            Take all history, geography, wildlife, and Caribbean flavor facts home on your phone—automatically formatted in your selected language (EN or ES).
+          </p>
+        </div>
+
+        <div class="md:col-span-5 flex flex-col gap-3">
+          <button type="button" onclick="downloadExpoGuide('html')" class="game-btn w-full px-5 py-4 rounded-2xl bg-svgYellow text-slate-900 font-extrabold text-sm shadow-lg hover:bg-yellow-300 flex items-center justify-center gap-2">
+            <span>📄</span>
+            <span data-i18n="dlBtnHtml">Download Visual Guide (.HTML)</span>
+          </button>
+          <button type="button" onclick="downloadExpoGuide('txt')" class="game-btn w-full px-5 py-3.5 rounded-2xl bg-white/15 border border-white/25 text-white font-bold text-sm hover:bg-white/25 flex items-center justify-center gap-2">
+            <span>⬇️</span>
+            <span data-i18n="dlBtnTxt">Download Text Summary (.TXT)</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       SECTION 5: CREATOR SHOWCASE & "VISITANTES" QR TRIGGER (EMMANUEL CHACÓN)
+       ========================================================================= -->
+  <footer id="creator" class="bg-slate-900 text-slate-200 pt-12 pb-16 md:pb-12 border-t-4 border-svgYellow">
+    <div class="max-w-5xl mx-auto px-4">
+      <div class="bg-slate-800/85 border border-slate-700/80 rounded-3xl p-6 sm:p-8 shadow-2xl">
+        <div class="grid md:grid-cols-12 gap-6 items-center">
+          <!-- Creator Avatar & Bio -->
+          <div class="md:col-span-7 flex flex-col sm:flex-row items-center sm:items-start gap-5 text-center sm:text-left">
+            <div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-svgBlue via-qrCyan to-svgGreen p-0.5 flex-shrink-0 shadow-lg">
+              <div id="creator-initials-box" class="w-full h-full bg-slate-900 rounded-[14px] flex items-center justify-center text-2xl font-black text-svgYellow tracking-tight">
+                EC
+              </div>
+            </div>
+            <div class="space-y-1.5">
+              <span class="inline-block text-[11px] font-extrabold uppercase tracking-widest text-qrCyan bg-qrCyan/10 px-2.5 py-0.5 rounded-full" data-i18n="creatorBadge">
+                CREATED BY
+              </span>
+              <h3 id="creator-name-heading" class="text-xl sm:text-2xl font-black text-white">
+                Emmanuel Chacón
+              </h3>
+              <p id="creator-role-text" class="text-xs font-bold text-svgYellow uppercase tracking-wide"></p>
+              <p class="text-sm text-slate-300 leading-relaxed pt-1" data-i18n="creatorBio">
+                Built for the November 28 Saint Vincent and the Grenadines Cultural Expo. Check out my other interactive web projects on GitHub Pages or scan my VISITANTES QR!
+              </p>
+            </div>
+          </div>
+
+          <!-- Creator Action Buttons -->
+          <div class="md:col-span-5 flex flex-col gap-3">
+            <button type="button" onclick="openQrModal('visitantes')" class="game-btn w-full px-5 py-3.5 rounded-2xl bg-qrCyan text-slate-950 font-black text-sm shadow-lg shadow-qrCyan/20 hover:bg-sky-300 flex items-center justify-center gap-2">
+              <span>📱</span>
+              <span data-i18n="creatorBtnQr">QR de Presentación / Visitantes</span>
+            </button>
+
+            <div id="creator-links-grid" class="grid grid-cols-2 gap-2.5 text-xs font-bold">
+              <!-- Populated from CREATOR_CONFIG -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p class="text-center text-xs text-slate-500 mt-8">
+        © 2026 <span id="footer-creator-name">Emmanuel Chacón</span> • Saint Vincent and the Grenadines Expo
+      </p>
+    </div>
+  </footer>
+
+  <!-- =========================================================================
+       MOBILE FIXED BOTTOM NAVIGATION BAR (4 THUMB-FRIENDLY TABS)
+       ========================================================================= -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 px-2 py-1.5 shadow-[0_-4px_18px_rgba(0,0,0,0.07)]" aria-label="Mobile Navigation">
+    <div class="grid grid-cols-4 gap-1 text-center">
+      <a href="#explore" class="py-2 rounded-xl text-slate-600 hover:text-svgBlue hover:bg-svgBlue/5 transition flex flex-col items-center justify-center">
+        <span class="text-lg leading-none">🗺️</span>
+        <span class="text-[10px] font-bold mt-1" data-i18n="navExplore">Explore</span>
+      </a>
+      <a href="#games" class="py-2 rounded-xl text-slate-600 hover:text-svgGreen hover:bg-svgGreen/5 transition flex flex-col items-center justify-center">
+        <span class="text-lg leading-none">🏆</span>
+        <span class="text-[10px] font-bold mt-1" data-i18n="navGames">Games</span>
+      </a>
+      <a href="#download" class="py-2 rounded-xl text-slate-600 hover:text-amber-600 hover:bg-svgYellow/20 transition flex flex-col items-center justify-center">
+        <span class="text-lg leading-none">⬇️</span>
+        <span class="text-[10px] font-bold mt-1" data-i18n="navDownload">Download</span>
+      </a>
+      <button type="button" onclick="openQrModal('visitantes')" class="py-2 rounded-xl text-sky-700 bg-qrCyan/15 hover:bg-qrCyan/25 transition flex flex-col items-center justify-center">
+        <span class="text-lg leading-none">📱</span>
+        <span class="text-[10px] font-extrabold mt-1" data-i18n="navMyQrShort">My QR</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- =========================================================================
+       MODAL: "VISITANTES" PRESENTATION QR & "SHARE THIS EXPO"
+       ========================================================================= -->
+  <div id="qr-modal" role="dialog" aria-modal="true" aria-labelledby="qr-modal-heading" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/75 backdrop-blur-sm p-4" onclick="closeQrOnBackdrop(event)">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-5 sm:p-6 shadow-2xl border border-slate-200 relative animate-fade-up">
+      <!-- Close Button -->
+      <button type="button" onclick="closeQrModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold flex items-center justify-center transition" aria-label="Close modal">
+        ✕
+      </button>
+
+      <!-- Modal Header -->
+      <div class="text-center mb-4">
+        <span class="inline-block text-[11px] font-extrabold uppercase tracking-widest text-svgBlue bg-svgBlue/10 px-3 py-1 rounded-full mb-1.5">
+          Emmanuel Chacón
+        </span>
+        <h3 id="qr-modal-heading" class="text-xl font-black text-slate-900" data-i18n="qrModalTitle">
+          Connect & Share
+        </h3>
+      </div>
+
+      <!-- 2-Tab Switcher inside Modal -->
+      <div class="grid grid-cols-2 gap-1.5 bg-slate-100 p-1 rounded-2xl mb-5">
+        <button type="button" id="modal-tab-visitantes" onclick="switchQrModalTab('visitantes')" class="py-2 px-3 rounded-xl text-xs font-extrabold transition bg-qrCyan text-slate-950 shadow-sm">
+          <span data-i18n="modalTabVisitantes">VISITANTES QR</span>
+        </button>
+        <button type="button" id="modal-tab-share" onclick="switchQrModalTab('share')" class="py-2 px-3 rounded-xl text-xs font-extrabold transition text-slate-600 hover:text-slate-900">
+          <span data-i18n="modalTabShare">Share This Expo</span>
+        </button>
+      </div>
+
+      <!-- TAB 1: VISITANTES PRESENTATION QR -->
+      <div id="modal-panel-visitantes" class="text-center space-y-4">
+        <p class="text-xs text-slate-500 leading-relaxed" data-i18n="qrVisitantesDesc">
+          Scan Emmanuel Chacón's presentation QR code or tap below to explore more projects.
+        </p>
+
+        <!-- Cyan-Framed QR Card matching Emmanuel's uploaded aesthetic -->
+        <div class="inline-flex flex-col items-center">
+          <div class="p-3 bg-white rounded-3xl border-[3px] border-qrCyan shadow-md shadow-qrCyan/15 flex items-center justify-center min-w-[205px] min-h-[205px]">
+            <!-- Emmanuel's Uploaded QR Image (qr-visitantes.png) -->
+            <img
+              id="visitantes-qr-img"
+              src="qr-visitantes.png"
+              alt="Emmanuel Chacón Visitantes QR Code"
+              class="w-48 h-48 object-contain rounded-xl"
+              onerror="handleQrImageError()"
+            />
+
+            <!-- Graceful Fallback Notice if qr-visitantes.png is not uploaded yet -->
+            <div id="visitantes-qr-fallback" class="hidden max-w-[195px] p-2 text-center space-y-2">
+              <div class="w-11 h-11 mx-auto rounded-2xl bg-qrCyan/15 text-sky-600 flex items-center justify-center text-2xl">
+                📷
+              </div>
+              <p class="text-[11px] font-extrabold text-slate-800" data-i18n="qrFallbackTitle">
+                QR Image Ready to Add
+              </p>
+              <p class="text-[11px] text-slate-500 leading-snug" data-i18n="qrFallbackHint">
+                Save your uploaded QR image as <code class="font-bold text-sky-700 bg-sky-50 px-1 rounded">qr-visitantes.png</code> in the same GitHub Pages folder as <code class="font-bold text-slate-700">index.html</code>.
+              </p>
+            </div>
+          </div>
+
+          <!-- Matching Cyan "VISITANTES" Pill Badge -->
+          <div class="mt-3 inline-flex items-center gap-2 px-5 py-1.5 rounded-full bg-qrCyan text-white font-extrabold text-xs tracking-widest shadow-sm">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+              <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+              <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+              <path d="M14 14h3v3h-3zM19 19h2v2h-2zM19 14h2v2h-2zM14 19h2v2h-2z"></path>
+            </svg>
+            <span>VISITANTES</span>
+          </div>
+        </div>
+
+        <!-- Direct Clickable Portfolio Button -->
+        <a id="modal-portfolio-btn" href="https://tu-usuario.github.io/" target="_blank" rel="noopener noreferrer" class="game-btn w-full py-3.5 px-4 rounded-2xl bg-svgBlue text-white font-extrabold text-xs sm:text-sm hover:bg-svgBlueDeep shadow-md flex items-center justify-center gap-2">
+          <span>🌐</span>
+          <span data-i18n="qrOpenPortfolio">Open Emmanuel's Portfolio</span>
+        </a>
+      </div>
+
+      <!-- TAB 2: SHARE THIS EXPO LINK -->
+      <div id="modal-panel-share" class="hidden text-center space-y-4">
+        <div class="w-14 h-14 mx-auto rounded-2xl bg-svgBlue/10 text-svgBlue flex items-center justify-center text-3xl">
+          🔗
+        </div>
+        <div>
+          <h4 class="text-base font-extrabold text-slate-900" data-i18n="shareHeading">Share the SVG Expo Page</h4>
+          <p class="text-xs text-slate-500 mt-1" data-i18n="shareDesc">
+            Copy this GitHub Pages link to share the interactive guide and trivia game with friends.
+          </p>
+        </div>
+
+        <!-- Current Page URL Box -->
+        <div class="text-left space-y-1.5">
+          <label for="share-url-input" class="text-[11px] font-bold uppercase tracking-wider text-slate-500" data-i18n="shareUrlLabel">
+            Current Expo URL:
+          </label>
+          <input
+            id="share-url-input"
+            type="text"
+            readonly
+            class="w-full text-xs font-semibold text-slate-700 bg-slate-100 border border-slate-200 rounded-xl px-3.5 py-3 focus:outline-none focus:ring-2 focus:ring-svgBlue"
+          />
+        </div>
+
+        <button type="button" onclick="copyExpoLink()" class="game-btn w-full py-3.5 px-4 rounded-2xl bg-svgGreen text-white font-extrabold text-sm hover:bg-svgGreenDeep shadow-md flex items-center justify-center gap-2">
+          <span>📋</span>
+          <span data-i18n="shareCopyBtn">Copy Link</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       APPLICATION JAVASCRIPT
+       ========================================================================= -->
+  <script>
+    /**
+     * =========================================================================
+     * 1. CREATOR CONFIGURATION (EDIT THESE VALUES FOR YOUR GITHUB PAGES)
+     * -------------------------------------------------------------------------
+     * IMPORTANT FOR YOUR "VISITANTES" QR IMAGE:
+     * Save your uploaded cyan "VISITANTES" QR image in the SAME GitHub Pages
+     * folder as this index.html file and name it: qr-visitantes.png
+     * =========================================================================
+     */
+    const CREATOR_CONFIG = {
+      name: "Emmanuel Chacón",
+      initials: "EC",
+      roleEN: "Web Developer & Expo Creator",
+      roleES: "Desarrollador Web y Creador del Proyecto",
+      qrImagePath: "qr-visitantes.png",           // Place your uploaded VISITANTES QR image next to index.html with this filename
+      portfolioUrl: "https://tu-usuario.github.io/", // <-- Replace with your GitHub Pages portfolio URL
+      githubUrl: "https://github.com/tu-usuario",    // <-- Replace with your GitHub profile URL
+      linkedinUrl: "",                               // Optional: add your LinkedIn profile URL
+      instagramUrl: ""                               // Optional: add your Instagram profile URL
+    };
+
+    /**
+     * =========================================================================
+     * 2. BILINGUAL UI DICTIONARY (DEFAULT: ENGLISH)
+     * =========================================================================
+     */
+    const UI_TEXT = {
+      en: {
+        headerTag: "Nov 28 • Cultural Booth",
+        navExplore: "Explore",
+        navGames: "Games",
+        navDownload: "Download",
+        navMyQr: "My QR",
+        navMyQrShort: "My QR",
+        heroPill: "GEMS OF THE ANTILLES • CARIBBEAN EXPO",
+        heroTitle: "Saint Vincent and the Grenadines",
+        heroSubtitle: "Pax et Justitia • Peace and Justice — November 28 Expo",
+        chipIslands: "32 Islands & Cays",
+        chipIndep: "Independence: Oct 27, 1979",
+        chipBird: "National Bird: St. Vincent Parrot",
+        heroBtnExplore: "Explore the Booth",
+        heroBtnGames: "Play & Win a Card!",
+        flagLegend: "3 Diamonds = Gems of the Antilles",
+        exploreTag: "INTERACTIVE LAPBOOK",
+        exploreTitle: "Explore the Islands",
+        exploreSubtitle: "Choose a category and tap any card to expand fun facts straight from our November 28 booth.",
+        tabHistory: "History & Independence",
+        tabGeography: "Geography & Islands",
+        tabWildlife: "Wildlife & Conservation",
+        tabCulture: "Culture & Flavors",
+        expandMore: "Tap for fun fact",
+        expandLess: "Hide fun fact",
+        gamesTag: "BOOTH CHALLENGES",
+        gamesTitle: "Play & Win a Reminder Card!",
+        gamesSubtitle: "Score 4/6 or higher in Caribbean Trivia, or build the flag before the 15-second timer hits zero!",
+        gameTriviaTab: "Caribbean Trivia",
+        gameFlagTab: "Build the Flag",
+        btnNext: "Next Question →",
+        btnSeeResults: "See Results 🏆",
+        btnPlayAgain: "Play Again 🔄",
+        winBadgeLabel: "OFFICIAL EXPO WINNER",
+        winShowEmmanuel: "🎉 Show to Emmanuel to Win a Card!",
+        winSubtext: "Present this victory screen at the Saint Vincent & the Grenadines booth to claim your Reminder Card.",
+        flagGameTitle: "Build the Flag!",
+        flagGameDesc: "Place the 3 green diamonds into the iconic V-shape before 15 seconds run out.",
+        flagBtnStart: "Start / Reset",
+        flagRemainingLabel: "Diamonds placed:",
+        flagPrompt: "Tap 3 spots on the yellow band to form the V-shape!",
+        flagPerfectTag: "PERFECT V-SHAPE!",
+        flagTimeUp: "⏰ Time's up! Tap 'Start / Reset' to try again.",
+        flagWrongHint: "Almost! Hint: put 2 diamonds in the top corners and 1 in the bottom center.",
+        dlTag: "FREE BOOTH GUIDE",
+        dlTitle: "Download the Expo Guide",
+        dlDesc: "Take all history, geography, wildlife, and Caribbean flavor facts home on your phone—automatically formatted in your selected language (EN or ES).",
+        dlBtnHtml: "Download Visual Guide (.HTML)",
+        dlBtnTxt: "Download Text Summary (.TXT)",
+        creatorBadge: "CREATED BY",
+        creatorBio: "Built for the November 28 Saint Vincent and the Grenadines Cultural Expo. Check out my other interactive web projects on GitHub Pages or scan my VISITANTES QR!",
+        creatorBtnQr: "QR de Presentación / Visitantes",
+        linkPortfolio: "Portfolio",
+        linkGithub: "GitHub",
+        linkLinkedin: "LinkedIn",
+        linkInstagram: "Instagram",
+        qrModalTitle: "Connect & Share",
+        modalTabVisitantes: "VISITANTES QR",
+        modalTabShare: "Share This Expo",
+        qrVisitantesDesc: "Scan Emmanuel Chacón's presentation QR code or tap below to explore more projects.",
+        qrFallbackTitle: "QR Image Ready to Add",
+        qrFallbackHint: "Save your uploaded QR image as qr-visitantes.png in the same GitHub Pages folder as index.html.",
+        qrOpenPortfolio: "Open Emmanuel's Portfolio",
+        shareHeading: "Share the SVG Expo Page",
+        shareDesc: "Copy this GitHub Pages link to share the interactive guide and trivia game with friends.",
+        shareUrlLabel: "Current Expo URL:",
+        shareCopyBtn: "Copy Link",
+        toastDownloaded: "Expo guide downloaded!",
+        toastCopied: "Expo link copied to clipboard!",
+        toastCopyError: "Select the link above to copy manually."
+      },
+      es: {
+        headerTag: "28 Nov • Stand Cultural",
+        navExplore: "Explorar",
+        navGames: "Juegos",
+        navDownload: "Descargar",
+        navMyQr: "Mi QR",
+        navMyQrShort: "Mi QR",
+        heroPill: "LAS GEMAS DE LAS ANTILLAS • EXPO CARIBEÑA",
+        heroTitle: "San Vicente y las Granadinas",
+        heroSubtitle: "Pax et Justitia • Paz y Justicia — Exposición 28 de Noviembre",
+        chipIslands: "32 Islas y Cayos",
+        chipIndep: "Independencia: 27 Oct 1979",
+        chipBird: "Ave Nacional: Loro de San Vicente",
+        heroBtnExplore: "Explorar el Stand",
+        heroBtnGames: "¡Jugar y Ganar Tarjeta!",
+        flagLegend: "3 Diamantes = Gemas de las Antillas",
+        exploreTag: "LAPBOOK INTERACTIVO",
+        exploreTitle: "Explora las Islas",
+        exploreSubtitle: "Elige una categoría y toca cada tarjeta para desplegar datos curiosos de nuestra exposición del 28 de noviembre.",
+        tabHistory: "Historia e Independencia",
+        tabGeography: "Geografía e Islas",
+        tabWildlife: "Fauna y Conservación",
+        tabCulture: "Cultura y Sabores",
+        expandMore: "Ver dato curioso",
+        expandLess: "Ocultar dato",
+        gamesTag: "RETOS DEL STAND",
+        gamesTitle: "¡Juega y Gana tu Tarjetica!",
+        gamesSubtitle: "¡Acierta 4/6 o más en la Trivia Caribeña, o arma la bandera antes de que termine el reloj de 15 segundos!",
+        gameTriviaTab: "Trivia Caribeña",
+        gameFlagTab: "Arma la Bandera",
+        btnNext: "Siguiente Pregunta →",
+        btnSeeResults: "Ver Resultados 🏆",
+        btnPlayAgain: "Jugar de Nuevo 🔄",
+        winBadgeLabel: "GANADOR OFICIAL DE LA EXPO",
+        winShowEmmanuel: "🎉 ¡Muéstrale a Emmanuel para Ganar tu Tarjeta!",
+        winSubtext: "Presenta esta pantalla de victoria en el stand de San Vicente y las Granadinas para reclamar tu Tarjetica de Recordatorio.",
+        flagGameTitle: "¡Arma la Bandera!",
+        flagGameDesc: "Coloca los 3 diamantes verdes en la icónica forma de V antes de que acaben los 15 segundos.",
+        flagBtnStart: "Iniciar / Reiniciar",
+        flagRemainingLabel: "Diamantes colocados:",
+        flagPrompt: "¡Toca 3 espacios en la franja amarilla para formar la V!",
+        flagPerfectTag: "¡FORMA DE V PERFECTA!",
+        flagTimeUp: "⏰ ¡Se acabó el tiempo! Toca 'Iniciar / Reiniciar' para volver a intentar.",
+        flagWrongHint: "¡Casi! Pista: coloca 2 diamantes en las esquinas superiores y 1 en el centro inferior.",
+        dlTag: "GUÍA GRATUITA DEL STAND",
+        dlTitle: "Descarga la Guía de la Expo",
+        dlDesc: "Lleva en tu teléfono todo el resumen de historia, geografía, fauna y sabores caribeños en el idioma seleccionado (EN o ES).",
+        dlBtnHtml: "Descargar Guía Visual (.HTML)",
+        dlBtnTxt: "Descargar Resumen (.TXT)",
+        creatorBadge: "CREADO POR",
+        creatorBio: "Desarrollado para la Exposición Cultural de San Vicente y las Granadinas (28 de noviembre). ¡Explora mis proyectos en GitHub Pages o escanea mi QR VISITANTES!",
+        creatorBtnQr: "QR de Presentación / Visitantes",
+        linkPortfolio: "Portafolio",
+        linkGithub: "GitHub",
+        linkLinkedin: "LinkedIn",
+        linkInstagram: "Instagram",
+        qrModalTitle: "Conecta y Comparte",
+        modalTabVisitantes: "QR VISITANTES",
+        modalTabShare: "Compartir Expo",
+        qrVisitantesDesc: "Escanea el código QR de presentación de Emmanuel Chacón o toca el botón para ver más proyectos.",
+        qrFallbackTitle: "Imagen QR Lista para Cargar",
+        qrFallbackHint: "Guarda tu imagen QR como qr-visitantes.png en la misma carpeta de GitHub Pages junto a index.html.",
+        qrOpenPortfolio: "Abrir Portafolio de Emmanuel",
+        shareHeading: "Comparte esta Página de la Expo",
+        shareDesc: "Copia este enlace de GitHub Pages para compartir la guía interactiva y los juegos con tus amigos.",
+        shareUrlLabel: "Enlace actual de la Expo:",
+        shareCopyBtn: "Copiar Enlace",
+        toastDownloaded: "¡Guía de la exposición descargada!",
+        toastCopied: "¡Enlace copiado al portapapeles!",
+        toastCopyError: "Selecciona el enlace de arriba para copiarlo."
+      }
+    };
+
+    /**
+     * =========================================================================
+     * 3. EXPLORE CONTENT DATA (4 CATEGORIES, ALL REQUESTED FACTS, BILINGUAL)
+     * =========================================================================
+     */
+    const EXPLORE_CONTENT = {
+      history: [
+        {
+          icon: "🏺",
+          accent: "border-svgBlue",
+          title: { en: "Pre-Colonial Arawak & Kalinago", es: "Arahuacos y Kalinago Precoloniales" },
+          summary: {
+            en: "Indigenous Arawak and Kalinago (Carib) peoples inhabited the island long before European contact, naming it 'Hairouna'—Land of the Blessed.",
+            es: "Los pueblos indígenas arahuacos y kalinago (caribes) habitaron la isla mucho antes del contacto europeo, llamándola 'Hairouna' (Tierra de los Bendecidos)."
+          },
+          detail: {
+            en: "The Kalinago were skilled canoe builders and fiercely protected their island homeland for centuries.",
+            es: "Los kalinago eran hábiles constructores de canoas y defendieron con valentía su tierra durante siglos."
+          }
+        },
+        {
+          icon: "🪨",
+          accent: "border-amber-500",
+          title: { en: "Ancient Petroglyphs", es: "Petroglifos Antiguos" },
+          summary: {
+            en: "Mysterious rock carvings etched into volcanic boulders by early indigenous inhabitants are preserved across Saint Vincent.",
+            es: "Misteriosos grabados en roca volcánica tallados por los primeros pueblos indígenas se conservan en toda San Vicente."
+          },
+          detail: {
+            en: "The Layou Petroglyph Park features one of the largest and best-preserved pre-Columbian carvings in the Eastern Caribbean.",
+            es: "El Parque de Petroglifos de Layou alberga uno de los grabados precolombinos más grandes y mejor conservados del Caribe Oriental."
+          }
+        },
+        {
+          icon: "🏰",
+          accent: "border-slate-500",
+          title: { en: "Colonial Era & Fort Charlotte", es: "Época Colonial y Fort Charlotte" },
+          summary: {
+            en: "Contested between France and Great Britain during the 17th and 18th centuries; Fort Charlotte was built atop a ridge overlooking Kingstown.",
+            es: "Disputada entre Francia y Gran Bretaña en los siglos XVII y XVIII; Fort Charlotte fue construido sobre una colina dominando Kingstown."
+          },
+          detail: {
+            en: "Completed in 1806, Fort Charlotte sits 190 meters above sea level and offers panoramic views of the Grenadines.",
+            es: "Terminado en 1806, Fort Charlotte se ubica a 190 metros sobre el mar y ofrece vistas panorámicas de las Granadinas."
+          }
+        },
+        {
+          icon: "🛡️",
+          accent: "border-svgGreen",
+          title: { en: "Chief Joseph Chatoyer", es: "Jefe Joseph Chatoyer" },
+          summary: {
+            en: "The revered Garifuna and Kalinago leader who led the courageous resistance against British colonial rule in the Carib Wars.",
+            es: "El venerado líder garífuna y kalinago que encabezó la valiente resistencia contra el dominio colonial británico en las Guerras Caribes."
+          },
+          detail: {
+            en: "Honored as Saint Vincent and the Grenadines' first National Hero, commemorated every year on March 14.",
+            es: "Honrado como el primer Héroe Nacional de San Vicente y las Granadinas, conmemorado cada 14 de marzo."
+          }
+        },
+        {
+          icon: "🇻🇨",
+          accent: "border-svgYellow",
+          title: { en: "Independence — Oct 27, 1979", es: "Independencia — 27 Oct 1979" },
+          summary: {
+            en: "Following the abolition of slavery (1834) and Associated Statehood (1969), the nation achieved full independence on October 27, 1979.",
+            es: "Tras la abolición de la esclavitud (1834) y el Estado Asociado (1969), el país alcanzó su independencia total el 27 de octubre de 1979."
+          },
+          detail: {
+            en: "Its national motto is 'Pax et Justitia' (Peace and Justice), reflecting unity across all 32 islands and cays.",
+            es: "Su lema nacional es 'Pax et Justitia' (Paz y Justicia), reflejando la unidad de sus 32 islas y cayos."
+          }
+        }
+      ],
+      geography: [
+        {
+          icon: "🌋",
+          accent: "border-red-500",
+          title: { en: "La Soufrière Active Volcano", es: "Volcán Activo La Soufrière" },
+          summary: {
+            en: "Towering 1,234 meters in northern Saint Vincent, La Soufrière is an active stratovolcano surrounded by dramatic rainforest hiking trails.",
+            es: "Con 1.234 metros al norte de San Vicente, La Soufrière es un estratovolcán activo rodeado de impresionantes senderos de selva."
+          },
+          detail: {
+            en: "Its fertile volcanic slopes support lush agriculture and breathtaking crater views; its most recent explosive eruption was in April 2021.",
+            es: "Sus fértiles laderas volcánicas nutren la agricultura local; su erupción explosiva más reciente ocurrió en abril de 2021."
+          }
+        },
+        {
+          icon: "🤿",
+          accent: "border-cyan-500",
+          title: { en: "Tobago Cays Marine Park", es: "Parque Marino Tobago Cays" },
+          summary: {
+            en: "Five uninhabited islets protected by the Horseshoe Reef—famous worldwide for crystal-clear snorkeling with sea turtles and coral reefs.",
+            es: "Cinco islotes deshabitados protegidos por el arrecife Horseshoe, famosos mundialmente para hacer snorkel con tortugas y corales."
+          },
+          detail: {
+            en: "Watch out for the trivia trick: Tobago Cays belongs to Saint Vincent and the Grenadines, NOT Trinidad and Tobago!",
+            es: "¡Atento al dato de trivia: Tobago Cays pertenece a San Vicente y las Granadinas, NO a Trinidad y Tobago!"
+          }
+        },
+        {
+          icon: "⛵",
+          accent: "border-svgBlue",
+          title: { en: "Bequia & Admiralty Bay", es: "Bequia y Bahía Admiralty" },
+          summary: {
+            en: "The largest island in the Grenadines, celebrated for its sheltered Admiralty Bay harbor, sailboats, and maritime craftsmanship.",
+            es: "La isla más grande de las Granadinas, célebre por su bahía protegida Admiralty Bay, veleros y tradición marítima."
+          },
+          detail: {
+            en: "In ancient Arawak, 'Bequia' means 'Island of the Clouds', and it is one of the Caribbean's most beloved sailing stops.",
+            es: "En lengua arahuaca antigua, 'Bequia' significa 'Isla de las Nubes' y es una parada favorita de navegantes en el Caribe."
+          }
+        },
+        {
+          icon: "🏖️",
+          accent: "border-svgYellow",
+          title: { en: "Mustique", es: "Mustique" },
+          summary: {
+            en: "A serene Grenadine island prized for untouched white-sand beaches like Macaroni Beach, turquoise bays, and rolling green hills.",
+            es: "Una tranquila isla de las Granadinas famosa por playas vírgenes de arena blanca como Macaroni Beach y bahías turquesas."
+          },
+          detail: {
+            en: "Strict environmental conservation rules protect its reefs, sea turtles, and quiet island atmosphere.",
+            es: "Estrictas normas ambientales protegen sus arrecifes, tortugas marinas y sereno ecosistema costero."
+          }
+        }
+      ],
+      wildlife: [
+        {
+          icon: "🦜",
+          accent: "border-svgGreen",
+          title: { en: "St. Vincent Parrot", es: "Loro de San Vicente" },
+          summary: {
+            en: "Amazona guildingii is the vibrant national bird—an endemic species found only on Saint Vincent, with fewer than 1,000 living in the wild.",
+            es: "Amazona guildingii es la vibrante ave nacional: una especie endémica que solo existe en San Vicente, con menos de 1.000 en estado silvestre."
+          },
+          detail: {
+            en: "Conservation sanctuaries protect its mountain rainforest habitat from habitat loss, hurricanes, and illegal trade.",
+            es: "Santuarios forestales protegen su hábitat de montaña frente a la pérdida de bosques, huracanes y comercio ilegal."
+          }
+        },
+        {
+          icon: "🐢",
+          accent: "border-teal-500",
+          title: { en: "Leatherback Turtles", es: "Tortugas Baula (Laúd)" },
+          summary: {
+            en: "The world's largest sea turtles return to the island's sandy beaches each season to lay their eggs under conservation watch.",
+            es: "Las tortugas marinas más grandes del mundo regresan cada temporada a las playas arenosas de la isla para anidar bajo vigilancia."
+          },
+          detail: {
+            en: "Green and hawksbill sea turtles also thrive in the protected no-fishing waters of Tobago Cays Marine Park.",
+            es: "Las tortugas verdes y carey también prosperan en las aguas protegidas del Parque Marino Tobago Cays."
+          }
+        },
+        {
+          icon: "🐦",
+          accent: "border-svgYellow",
+          title: { en: "Whistling Warbler", es: "Reinita Silbadora" },
+          summary: {
+            en: "Catharopeza bishopi is a rare endemic rainforest songbird found exclusively in the humid mountain forests of Saint Vincent.",
+            es: "Catharopeza bishopi es una rara ave cantora endémica que habita exclusivamente en los bosques lluviosos de San Vicente."
+          },
+          detail: {
+            en: "Birdwatchers recognize it by its clear, accelerating whistling song echoing through the forest canopy.",
+            es: "Los observadores de aves la reconocen por su canto silbador que resuena entre las copas de los árboles."
+          }
+        },
+        {
+          icon: "🌳",
+          accent: "border-emerald-600",
+          title: { en: "Soufrière Tree", es: "Árbol Soufrière" },
+          summary: {
+            en: "Spachea perforata—the Soufrière Tree—produces the country's national flower and is one of the rarest native trees in the Caribbean.",
+            es: "Spachea perforata —el Árbol Soufrière— produce la flor nacional del país y es uno de los árboles nativos más raros del Caribe."
+          },
+          detail: {
+            en: "Its delicate pink-and-white blossoms bloom near volcanic slopes and are carefully propagated for conservation.",
+            es: "Sus delicadas flores rosadas y blancas brotan cerca de laderas volcánicas y se propagan para su conservación."
+          }
+        },
+        {
+          icon: "🌺",
+          accent: "border-pink-500",
+          title: { en: "St. Vincent Botanical Gardens", es: "Jardín Botánico de San Vicente" },
+          summary: {
+            en: "Established in 1765, it is the oldest botanical garden in the Western Hemisphere and a key sanctuary for the St. Vincent Parrot.",
+            es: "Fundado en 1765, es el jardín botánico más antiguo del hemisferio occidental y un santuario clave para el Loro de San Vicente."
+          },
+          detail: {
+            en: "A descendant of the original breadfruit tree brought by Captain William Bligh in 1793 still grows right inside the gardens!",
+            es: "¡Un descendiente del árbol de fruta de pan traído por el capitán William Bligh en 1793 aún crece en este jardín!"
+          }
+        }
+      ],
+      culture: [
+        {
+          icon: "💎",
+          accent: "border-svgGreen",
+          title: { en: "Three Green Diamonds", es: "Tres Diamantes Verdes" },
+          summary: {
+            en: "Arranged in a 'V' for Vincent on the center yellow band, the three green diamonds symbolize the islands as the 'Gems of the Antilles'.",
+            es: "Dispuestos en forma de 'V' de Vicente sobre la franja amarilla, los tres diamantes verdes simbolizan las 'Gemas de las Antillas'."
+          },
+          detail: {
+            en: "Blue stands for the tropical sky and sea, gold for warmth and sand, and green for the islands' lush vegetation.",
+            es: "El azul representa el cielo y el mar, el amarillo la calidez y la arena, y el verde la exuberante vegetación."
+          }
+        },
+        {
+          icon: "🥁",
+          accent: "border-svgBlue",
+          title: { en: "Steel Pan & Calypso Music", es: "Música Steel Pan y Calypso" },
+          summary: {
+            en: "Rhythmic steel pan bands, calypso, and soca bring the islands to life—reaching peak energy during the vibrant Vincy Mas carnival.",
+            es: "Las bandas de steel pan, el calypso y la soca llenan de vida las islas, alcanzando su clímax en el carnaval Vincy Mas."
+          },
+          detail: {
+            en: "Steel pan music is celebrated across school bands, community yards, and festive street parades every summer.",
+            es: "El steel pan se celebra en bandas escolares, plazas comunitarias y coloridos desfiles cada verano."
+          }
+        },
+        {
+          icon: "🥥",
+          accent: "border-amber-600",
+          title: { en: "Coconut Drops", es: "Coconut Drops (Dulce de Coco)" },
+          summary: {
+            en: "A beloved island sweet made with grated fresh coconut, brown sugar, warming ginger, and fragrant spices cooked into bite-sized drops.",
+            es: "Un tradicional dulce isleño hecho con coco fresco rallado, azúcar moreno o papelón, jengibre y especias aromáticas."
+          },
+          detail: {
+            en: "Ask Emmanuel at the booth if you can taste a sample alongside our interactive trivia challenge!",
+            es: "¡Pregunta en nuestro stand para probar una muestra mientras participas en los juegos de la feria!"
+          }
+        },
+        {
+          icon: "🍌",
+          accent: "border-svgYellow",
+          title: { en: "Fried Plantains", es: "Plátanos Fritos" },
+          summary: {
+            en: "Golden, caramelized slices of ripe plantain—an everyday favorite served alongside roasted breadfruit and local Caribbean dishes.",
+            es: "Tajadas doradas y caramelizadas de plátano maduro, acompañante clásico junto a la fruta de pan asada y platos típicos."
+          },
+          detail: {
+            en: "Bananas and plantains have been vital agricultural crops for Vincentian families for generations.",
+            es: "Los bananos y plátanos han sido cultivos agrícolas esenciales para las familias de San Vicente por generaciones."
+          }
+        },
+        {
+          icon: "🌿",
+          accent: "border-orange-500",
+          title: { en: "Local Spices & Cocoa", es: "Especias Locales y Cacao" },
+          summary: {
+            en: "Volcanic soils produce aromatic nutmeg, cinnamon, cloves, and rich Caribbean cocoa used in drinks, desserts, and island cooking.",
+            es: "Los suelos volcánicos producen aromática nuez moscada, canela, clavos y cacao caribeño usados en bebidas y postres."
+          },
+          detail: {
+            en: "Spiced local cocoa tea—brewed from pure cocoa sticks with cinnamon and nutmeg—is a classic morning comfort drink.",
+            es: "El té de cacao especiado con canela y nuez moscada es una bebida tradicional deliciosa en las mañanas isleñas."
+          }
+        }
+      ]
+    };
+
+    /**
+     * =========================================================================
+     * 4. CARIBBEAN TRIVIA QUESTIONS (6 BOOTH-ALIGNED QUESTIONS, BILINGUAL)
+     * =========================================================================
+     */
+    const TRIVIA_DATA = [
+      {
+        question: {
+          en: "True or False: Tobago Cays Marine Park belongs to Saint Vincent and the Grenadines.",
+          es: "Verdadero o Falso: El Parque Marino Tobago Cays pertenece a San Vicente y las Granadinas."
+        },
+        options: {
+          en: ["True", "False"],
+          es: ["Verdadero", "Falso"]
+        },
+        answer: 0,
+        explanation: {
+          en: "True! Despite having 'Tobago' in its name, Tobago Cays is part of the Grenadines.",
+          es: "¡Verdadero! Aunque lleva 'Tobago' en el nombre, es un parque marino de las Granadinas."
+        }
+      },
+      {
+        question: {
+          en: "What do the 3 green diamonds on the national flag represent?",
+          es: "¿Qué representan los 3 diamantes verdes de la bandera nacional?"
+        },
+        options: {
+          en: ["Three coral reefs", "The 'Gems of the Antilles' (forming a V)", "Three rivers", "Three forts"],
+          es: ["Tres arrecifes", "Las 'Gemas de las Antillas' (en forma de V)", "Tres ríos", "Tres fuertes"]
+        },
+        answer: 1,
+        explanation: {
+          en: "They form a 'V' for Vincent and represent the islands as the Gems of the Antilles!",
+          es: "¡Forman una 'V' de Vicente y representan a las islas como las Gemas de las Antillas!"
+        }
+      },
+      {
+        question: {
+          en: "What is La Soufrière on the island of Saint Vincent?",
+          es: "¿Qué es La Soufrière en la isla de San Vicente?"
+        },
+        options: {
+          en: ["A white-sand beach", "An active volcano", "A historic harbor", "A traditional dance"],
+          es: ["Una playa de arena blanca", "Un volcán activo", "Un puerto histórico", "Un baile tradicional"]
+        },
+        answer: 1,
+        explanation: {
+          en: "La Soufrière is an active stratovolcano rising 1,234 meters in northern Saint Vincent.",
+          es: "La Soufrière es un estratovolcán activo de 1.234 metros al norte de San Vicente."
+        }
+      },
+      {
+        question: {
+          en: "In what year did Saint Vincent and the Grenadines gain full independence?",
+          es: "¿En qué año logró su independencia total San Vicente y las Granadinas?"
+        },
+        options: {
+          en: ["1969", "1979", "1985", "1994"],
+          es: ["1969", "1979", "1985", "1994"]
+        },
+        answer: 1,
+        explanation: {
+          en: "Full independence was celebrated on October 27, 1979!",
+          es: "¡La independencia total se proclamó el 27 de octubre de 1979!"
+        }
+      },
+      {
+        question: {
+          en: "On which Grenadine island is the famous Admiralty Bay harbor located?",
+          es: "¿En qué isla de las Granadinas está ubicada la famosa bahía Admiralty Bay?"
+        },
+        options: {
+          en: ["Bequia", "Mustique", "Tobago", "Saint Lucia"],
+          es: ["Bequia", "Mustique", "Tobago", "Santa Lucía"]
+        },
+        answer: 0,
+        explanation: {
+          en: "Admiralty Bay is the iconic sailboat harbor on the island of Bequia.",
+          es: "Admiralty Bay es el famoso puerto de veleros en la isla de Bequia."
+        }
+      },
+      {
+        question: {
+          en: "What does the official national motto 'Pax et Justitia' mean?",
+          es: "¿Qué significa el lema nacional oficial 'Pax et Justitia'?"
+        },
+        options: {
+          en: ["Islands of the Sun", "Peace and Justice", "Unity and Courage", "Gems of the Sea"],
+          es: ["Islas del Sol", "Paz y Justicia", "Unidad y Coraje", "Gemas del Mar"]
+        },
+        answer: 1,
+        explanation: {
+          en: "'Pax et Justitia' translates from Latin as 'Peace and Justice'!",
+          es: "'Pax et Justitia' se traduce del latín como 'Paz y Justicia'."
+        }
+      }
+    ];
+
+    /**
+     * =========================================================================
+     * 5. APPLICATION STATE
+     * =========================================================================
+     */
+    let currentLang = 'en'; // Default English for the November 28 Expo
+    let activeExploreTab = 'history';
+    let expandedCards = new Set();
+
+    // Trivia game state
+    let triviaIndex = 0;
+    let triviaScore = 0;
+    let triviaLocked = false;
+
+    // Build the Flag game state
+    const FLAG_TARGET_SLOTS = [0, 2, 4]; // Top-Left, Top-Right, Bottom-Center = Iconic V-Shape
+    let flagSlots = new Set();
+    let flagSeconds = 15;
+    let flagTimerId = null;
+    let flagRunning = false;
+
+    /**
+     * =========================================================================
+     * 6. SUBTLE WEB AUDIO FEEDBACK (ZERO EXTERNAL SOUND URLS)
+     * =========================================================================
+     */
+    function playChime(kind) {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const now = ctx.currentTime;
+
+        if (kind === 'correct') {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.exponentialRampToValueAtTime(783.99, now + 0.12);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+          osc.start(now);
+          osc.stop(now + 0.22);
+        } else if (kind === 'wrong') {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.frequency.setValueAtTime(240, now);
+          osc.frequency.exponentialRampToValueAtTime(165, now + 0.16);
+          gain.gain.setValueAtTime(0.07, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
+          osc.start(now);
+          osc.stop(now + 0.2);
+        } else if (kind === 'victory') {
+          [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.frequency.setValueAtTime(freq, now + i * 0.085);
+            gain.gain.setValueAtTime(0.08, now + i * 0.085);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.085 + 0.26);
+            osc.start(now + i * 0.085);
+            osc.stop(now + i * 0.085 + 0.26);
+          });
+        }
+      } catch (err) {
+        // Silently skip audio if blocked by browser autoplay policy
+      }
+    }
+
+    /**
+     * =========================================================================
+     * 7. TOAST MESSAGE HELPER (NO alert() OR confirm())
+     * =========================================================================
+     */
+    let toastTimer = null;
+    function showToast(msg, icon = '✨') {
+      const box = document.getElementById('toast-box');
+      document.getElementById('toast-msg').textContent = msg;
+      document.getElementById('toast-icon').textContent = icon;
+      box.classList.remove('opacity-0', '-translate-y-3');
+      box.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        box.classList.add('opacity-0', '-translate-y-3');
+        box.classList.remove('opacity-100', 'translate-y-0');
+      }, 2800);
+    }
+
+    /**
+     * =========================================================================
+     * 8. BILINGUAL SWITCHER (UPDATES ALL UI, CARDS, GAMES & MODAL)
+     * =========================================================================
+     */
+    function setLanguage(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+
+      // Highlight active language button
+      const enBtn = document.getElementById('lang-btn-en');
+      const esBtn = document.getElementById('lang-btn-es');
+      if (lang === 'en') {
+        enBtn.className = 'px-3 py-1.5 text-xs font-extrabold rounded-lg transition bg-svgBlue text-white shadow-sm';
+        esBtn.className = 'px-3 py-1.5 text-xs font-extrabold rounded-lg transition text-slate-600 hover:text-svgBlue';
+      } else {
+        esBtn.className = 'px-3 py-1.5 text-xs font-extrabold rounded-lg transition bg-svgBlue text-white shadow-sm';
+        enBtn.className = 'px-3 py-1.5 text-xs font-extrabold rounded-lg transition text-slate-600 hover:text-svgBlue';
+      }
+
+      // Translate static text nodes
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (UI_TEXT[lang] && UI_TEXT[lang][key]) {
+          el.textContent = UI_TEXT[lang][key];
+        }
+      });
+
+      // Update creator role & dynamic links text
+      renderCreatorSection();
+
+      // Re-render active Explore cards & Trivia view
+      renderExploreCards();
+      renderTrivia();
+
+      // Update flag status prompt if game hasn't ended
+      if (!flagRunning && flagSlots.size < 3 && flagSeconds === 15) {
+        document.getElementById('flag-status').textContent = UI_TEXT[lang].flagPrompt;
+      }
+    }
+
+    /**
+     * =========================================================================
+     * 9. EXPLORE SECTION (CATEGORY TABS & EXPANDABLE CARDS)
+     * =========================================================================
+     */
+    function switchExploreTab(tabId) {
+      activeExploreTab = tabId;
+      expandedCards.clear();
+
+      document.querySelectorAll('.explore-tab').forEach((btn) => {
+        btn.className = 'explore-tab flex-shrink-0 px-4 py-3 rounded-2xl text-sm font-bold flex items-center gap-2 transition bg-white text-slate-700 border border-slate-200 hover:border-svgBlue';
+      });
+      const activeBtn = document.getElementById(`tab-${tabId}`);
+      if (activeBtn) {
+        activeBtn.className = 'explore-tab flex-shrink-0 px-4 py-3 rounded-2xl text-sm font-bold flex items-center gap-2 transition shadow-sm bg-svgBlue text-white';
+      }
+
+      renderExploreCards();
+    }
+
+    function renderExploreCards() {
+      const grid = document.getElementById('explore-grid');
+      const items = EXPLORE_CONTENT[activeExploreTab] || [];
+      grid.innerHTML = '';
+
+      items.forEach((item, index) => {
+        const cardKey = `${activeExploreTab}-${index}`;
+        const isOpen = expandedCards.has(cardKey);
+
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.setAttribute('aria-expanded', String(isOpen));
+        card.className = `text-left w-full bg-white rounded-3xl p-5 shadow-sm hover:shadow-md border-t-4 ${item.accent} border-x border-b border-slate-200/80 transition flex flex-col justify-between focus:outline-none focus:ring-2 focus:ring-svgBlue/40`;
+        card.onclick = () => toggleExploreCard(cardKey);
+
+        card.innerHTML = `
+          <div class="w-full">
+            <div class="flex items-start justify-between gap-3 mb-3">
+              <div class="w-12 h-12 rounded-2xl bg-islandSand flex items-center justify-center text-2xl shadow-inner flex-shrink-0">
+                ${item.icon}
+              </div>
+              <span class="inline-flex items-center gap-1 text-[11px] font-bold text-svgBlue bg-svgBlue/8 px-2.5 py-1 rounded-full">
+                <span>${isOpen ? UI_TEXT[currentLang].expandLess : UI_TEXT[currentLang].expandMore}</span>
+                <svg class="w-3.5 h-3.5 chevron-icon ${isOpen ? 'chevron-open' : ''}" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                  <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+                </svg>
+              </span>
+            </div>
+            <h3 class="text-base sm:text-lg font-extrabold text-slate-900 mb-1.5 leading-snug">
+              ${item.title[currentLang]}
+            </h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              ${item.summary[currentLang]}
+            </p>
+          </div>
+          <div class="${isOpen ? 'block animate-fade-up' : 'hidden'} w-full mt-4 pt-3 border-t border-dashed border-slate-200">
+            <div class="text-xs sm:text-sm font-semibold text-svgGreenDeep bg-svgGreen/10 rounded-2xl p-3 leading-relaxed">
+              💡 ${item.detail[currentLang]}
+            </div>
+          </div>
+        `;
+
+        grid.appendChild(card);
+      });
+    }
+
+    function toggleExploreCard(cardKey) {
+      if (expandedCards.has(cardKey)) {
+        expandedCards.delete(cardKey);
+      } else {
+        expandedCards.add(cardKey);
+      }
+      renderExploreCards();
+    }
+
+    /**
+     * =========================================================================
+     * 10. GAME HUB: SWITCHER & GAME 1 (CARIBBEAN TRIVIA)
+     * =========================================================================
+     */
+    function switchGame(mode) {
+      const pTrivia = document.getElementById('panel-trivia');
+      const pFlag = document.getElementById('panel-flag');
+      const bTrivia = document.getElementById('game-tab-trivia');
+      const bFlag = document.getElementById('game-tab-flag');
+
+      if (mode === 'trivia') {
+        pTrivia.classList.remove('hidden');
+        pFlag.classList.add('hidden');
+        bTrivia.className = 'game-btn p-3.5 rounded-2xl font-extrabold text-sm flex items-center justify-center gap-2 bg-svgBlue text-white shadow-md';
+        bFlag.className = 'game-btn p-3.5 rounded-2xl font-extrabold text-sm flex items-center justify-center gap-2 bg-white text-slate-700 border border-slate-200 hover:border-svgGreen';
+        stopFlagTimer();
+      } else {
+        pTrivia.classList.add('hidden');
+        pFlag.classList.remove('hidden');
+        bFlag.className = 'game-btn p-3.5 rounded-2xl font-extrabold text-sm flex items-center justify-center gap-2 bg-svgGreen text-white shadow-md';
+        bTrivia.className = 'game-btn p-3.5 rounded-2xl font-extrabold text-sm flex items-center justify-center gap-2 bg-white text-slate-700 border border-slate-200 hover:border-svgBlue';
+      }
+    }
+
+    function renderTrivia() {
+      const playView = document.getElementById('trivia-play-view');
+      const resultView = document.getElementById('trivia-result-view');
+      const total = TRIVIA_DATA.length;
+
+      if (triviaIndex >= total) {
+        showTriviaSummary();
+        return;
+      }
+
+      playView.classList.remove('hidden');
+      resultView.classList.add('hidden');
+
+      const q = TRIVIA_DATA[triviaIndex];
+      document.getElementById('trivia-counter').textContent =
+        currentLang === 'en' ? `Question ${triviaIndex + 1} / ${total}` : `Pregunta ${triviaIndex + 1} / ${total}`;
+      document.getElementById('trivia-score-pill').textContent =
+        currentLang === 'en' ? `Score: ${triviaScore} / ${total}` : `Puntos: ${triviaScore} / ${total}`;
+      document.getElementById('trivia-bar').style.width = `${((triviaIndex + 1) / total) * 100}%`;
+
+      document.getElementById('trivia-q-text').textContent = q.question[currentLang];
+
+      const optionsBox = document.getElementById('trivia-options');
+      optionsBox.innerHTML = '';
+
+      q.options[currentLang].forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'game-btn w-full text-left px-4 py-3.5 rounded-2xl border-2 border-slate-200 bg-slate-50 hover:bg-svgBlue/5 hover:border-svgBlue font-semibold text-sm sm:text-base text-slate-800 flex items-center gap-3';
+        btn.innerHTML = `
+          <span class="w-7 h-7 rounded-xl bg-white border border-slate-200 flex items-center justify-center text-xs font-black text-svgBlue flex-shrink-0">${String.fromCharCode(65 + idx)}</span>
+          <span>${opt}</span>
+        `;
+        btn.onclick = () => chooseTriviaAnswer(idx);
+        optionsBox.appendChild(btn);
+      });
+
+      document.getElementById('trivia-feedback').classList.add('hidden');
+      document.getElementById('trivia-next-btn').classList.add('hidden');
+      triviaLocked = false;
+    }
+
+    function chooseTriviaAnswer(selectedIdx) {
+      if (triviaLocked) return;
+      triviaLocked = true;
+
+      const q = TRIVIA_DATA[triviaIndex];
+      const isRight = selectedIdx === q.answer;
+      const buttons = document.querySelectorAll('#trivia-options button');
+      const feedback = document.getElementById('trivia-feedback');
+
+      buttons.forEach((btn, idx) => {
+        btn.disabled = true;
+        btn.classList.remove('hover:bg-svgBlue/5', 'hover:border-svgBlue');
+        if (idx === q.answer) {
+          btn.className = 'w-full text-left px-4 py-3.5 rounded-2xl border-2 border-svgGreen bg-svgGreen/10 font-bold text-sm sm:text-base text-svgGreenDeep flex items-center gap-3';
+        } else if (idx === selectedIdx && !isRight) {
+          btn.className = 'w-full text-left px-4 py-3.5 rounded-2xl border-2 border-red-400 bg-red-50 font-bold text-sm sm:text-base text-red-700 flex items-center gap-3';
+        } else {
+          btn.classList.add('opacity-55');
+        }
+      });
+
+      if (isRight) {
+        triviaScore++;
+        playChime('correct');
+        feedback.className = 'mt-5 p-4 rounded-2xl text-sm font-semibold bg-svgGreen/10 text-svgGreenDeep border border-svgGreen/30';
+        feedback.textContent = `✅ ${q.explanation[currentLang]}`;
+      } else {
+        playChime('wrong');
+        feedback.className = 'mt-5 p-4 rounded-2xl text-sm font-semibold bg-red-50 text-red-700 border border-red-200';
+        feedback.textContent = `❌ ${q.explanation[currentLang]}`;
+      }
+
+      const total = TRIVIA_DATA.length;
+      document.getElementById('trivia-score-pill').textContent =
+        currentLang === 'en' ? `Score: ${triviaScore} / ${total}` : `Puntos: ${triviaScore} / ${total}`;
+
+      const nextBtn = document.getElementById('trivia-next-btn');
+      nextBtn.classList.remove('hidden');
+      nextBtn.querySelector('span').textContent =
+        triviaIndex === total - 1 ? UI_TEXT[currentLang].btnSeeResults : UI_TEXT[currentLang].btnNext;
+    }
+
+    function nextTrivia() {
+      triviaIndex++;
+      renderTrivia();
+    }
+
+    function showTriviaSummary() {
+      document.getElementById('trivia-play-view').classList.add('hidden');
+      document.getElementById('trivia-result-view').classList.remove('hidden');
+
+      const total = TRIVIA_DATA.length;
+      const won = triviaScore >= 4;
+
+      document.getElementById('trivia-result-emoji').textContent = won ? '🏆' : '🌴';
+      document.getElementById('trivia-result-score').textContent =
+        currentLang === 'en'
+          ? `You scored ${triviaScore} / ${total}!`
+          : `¡Obtuviste ${triviaScore} / ${total}!`;
+
+      document.getElementById('trivia-result-msg').textContent = won
+        ? (currentLang === 'en'
+            ? 'Fantastic job! You mastered Saint Vincent and the Grenadines!'
+            : '¡Excelente trabajo! ¡Dominas San Vicente y las Granadinas!')
+        : (currentLang === 'en'
+            ? 'So close! You need 4 or more correct answers—check the Explore cards and try again!'
+            : '¡Casi! Necesitas 4 o más respuestas correctas; repasa las tarjetas y vuelve a intentar.');
+
+      const victoryCard = document.getElementById('trivia-victory-card');
+      if (won) {
+        victoryCard.classList.remove('hidden');
+        playChime('victory');
+        launchConfetti();
+      } else {
+        victoryCard.classList.add('hidden');
+      }
+    }
+
+    function resetTrivia() {
+      triviaIndex = 0;
+      triviaScore = 0;
+      triviaLocked = false;
+      renderTrivia();
+    }
+
+    /**
+     * =========================================================================
+     * 11. GAME 2: BUILD THE FLAG (15-SECOND CHALLENGE)
+     * =========================================================================
+     */
+    const GREEN_DIAMOND_SVG = `
+      <svg class="w-9 h-12 drop-shadow-sm pointer-events-none" viewBox="0 0 40 60" aria-hidden="true">
+        <polygon points="20,2 38,30 20,58 2,30" fill="#009E60" />
+      </svg>
+    `;
+
+    function stopFlagTimer() {
+      if (flagTimerId) {
+        clearInterval(flagTimerId);
+        flagTimerId = null;
+      }
+    }
+
+    function startFlagGame() {
+      stopFlagTimer();
+      flagSlots.clear();
+      flagSeconds = 15;
+      flagRunning = true;
+
+      document.getElementById('flag-timer').textContent = flagSeconds;
+      document.getElementById('flag-placed-count').textContent = '0 / 3';
+      document.getElementById('flag-victory-card').classList.add('hidden');
+      const status = document.getElementById('flag-status');
+      status.textContent = UI_TEXT[currentLang].flagPrompt;
+      status.className = 'text-sm font-bold text-slate-600';
+
+      renderFlagBoard();
+
+      flagTimerId = setInterval(() => {
+        flagSeconds--;
+        document.getElementById('flag-timer').textContent = flagSeconds;
+        if (flagSeconds <= 0) {
+          stopFlagTimer();
+          flagRunning = false;
+          playChime('wrong');
+          status.textContent = UI_TEXT[currentLang].flagTimeUp;
+          status.className = 'text-sm font-extrabold text-red-600';
+        }
+      }, 1000);
+    }
+
+    function tapFlagSlot(slotIdx) {
+      // Auto-start timer on first tap if idle
+      if (!flagRunning && flagSeconds === 15 && document.getElementById('flag-victory-card').classList.contains('hidden')) {
+        startFlagGame();
+      }
+      if (!flagRunning) return;
+
+      if (flagSlots.has(slotIdx)) {
+        flagSlots.delete(slotIdx);
+      } else {
+        if (flagSlots.size >= 3) {
+          const oldest = flagSlots.values().next().value;
+          flagSlots.delete(oldest);
+        }
+        flagSlots.add(slotIdx);
+      }
+
+      document.getElementById('flag-placed-count').textContent = `${flagSlots.size} / 3`;
+      renderFlagBoard();
+      evaluateFlagShape();
+    }
+
+    function renderFlagBoard() {
+      document.querySelectorAll('#flag-grid .flag-slot').forEach((btn) => {
+        const idx = Number(btn.getAttribute('data-slot'));
+        if (flagSlots.has(idx)) {
+          btn.innerHTML = GREEN_DIAMOND_SVG;
+          btn.classList.remove('border-dashed', 'bg-white/35', 'border-svgBlue/35');
+          btn.classList.add('border-solid', 'border-svgGreen', 'bg-svgYellow/40', 'shadow-sm');
+        } else {
+          btn.innerHTML = '';
+          btn.classList.add('border-dashed', 'bg-white/35', 'border-svgBlue/35');
+          btn.classList.remove('border-solid', 'border-svgGreen', 'bg-svgYellow/40', 'shadow-sm');
+        }
+      });
+    }
+
+    function evaluateFlagShape() {
+      if (flagSlots.size !== 3) return;
+      const status = document.getElementById('flag-status');
+      const isWin = FLAG_TARGET_SLOTS.every((s) => flagSlots.has(s));
+
+      if (isWin) {
+        stopFlagTimer();
+        flagRunning = false;
+        playChime('victory');
+        launchConfetti();
+        status.textContent = currentLang === 'en'
+          ? `Solved with ${flagSeconds}s to spare!`
+          : `¡Completado con ${flagSeconds}s restantes!`;
+        status.className = 'text-sm font-extrabold text-svgGreenDeep';
+        document.getElementById('flag-victory-card').classList.remove('hidden');
+      } else {
+        playChime('wrong');
+        status.textContent = UI_TEXT[currentLang].flagWrongHint;
+        status.className = 'text-sm font-bold text-amber-700';
+      }
+    }
+
+    /**
+     * =========================================================================
+     * 12. DOWNLOADABLE EXPO GUIDE (CLIENT-SIDE BLOB IN EN OR ES)
+     * =========================================================================
+     */
+    function downloadExpoGuide(format) {
+      const lang = currentLang;
+      const isEs = lang === 'es';
+      const sections = [
+        { key: 'history', title: isEs ? '1. Historia e Independencia' : '1. History & Independence' },
+        { key: 'geography', title: isEs ? '2. Geografía e Islas' : '2. Geography & Islands' },
+        { key: 'wildlife', title: isEs ? '3. Fauna y Conservación' : '3. Wildlife & Conservation' },
+        { key: 'culture', title: isEs ? '4. Cultura y Sabores' : '4. Culture & Flavors' }
+      ];
+
+      try {
+        let blob;
+        let filename;
+
+        if (format === 'html') {
+          const cardsHtml = sections.map((sec) => {
+            const listHtml = EXPLORE_CONTENT[sec.key].map((item) => `
+              <div style="background:#fff;border:1px solid #e2e8f0;border-left:4px solid #0072C6;border-radius:12px;padding:14px;margin-bottom:10px;">
+                <div style="font-weight:800;color:#0f172a;font-size:15px;margin-bottom:4px;">${item.icon} ${item.title[lang]}</div>
+                <div style="color:#475569;font-size:14px;line-height:1.5;">${item.summary[lang]}</div>
+                <div style="color:#007546;font-size:13px;font-weight:600;margin-top:6px;">💡 ${item.detail[lang]}</div>
+              </div>
+            `).join('');
+            return `<h2 style="color:#004E8C;margin-top:24px;margin-bottom:10px;font-size:19px;">${sec.title}</h2>${listHtml}`;
+          }).join('');
+
+          const docHtml = `<!DOCTYPE html>
+<html lang="${lang}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>${isEs ? 'Guía de San Vicente y las Granadinas' : 'Saint Vincent and the Grenadines Expo Guide'}</title>
+</head>
+<body style="font-family:Inter,system-ui,sans-serif;background:#FAF9F5;color:#1e293b;max-width:760px;margin:0 auto;padding:24px;">
+  <div style="background:linear-gradient(135deg,#0072C6,#009E60);color:#fff;padding:24px;border-radius:20px;text-align:center;">
+    <div style="font-size:12px;font-weight:800;letter-spacing:1.5px;color:#FCD116;">NOVEMBER 28 CULTURAL EXPO</div>
+    <h1 style="margin:8px 0 4px;font-size:28px;">${UI_TEXT[lang].heroTitle}</h1>
+    <p style="margin:0;font-size:14px;opacity:0.95;">${UI_TEXT[lang].heroSubtitle}</p>
+  </div>
+  ${cardsHtml}
+  <hr style="border:none;border-top:1px solid #cbd5e1;margin:28px 0 16px;" />
+  <p style="text-align:center;font-size:13px;color:#64748b;">
+    ${isEs ? 'Creado por' : 'Created by'} <strong>${CREATOR_CONFIG.name}</strong> • ${CREATOR_CONFIG.portfolioUrl}
+  </p>
+</body>
+</html>`;
+          blob = new Blob([docHtml], { type: 'text/html;charset=utf-8' });
+          filename = isEs ? 'Guia_San_Vicente_y_las_Granadinas.html' : 'Saint_Vincent_and_the_Grenadines_Guide.html';
+        } else {
+          const lines = [
+            '==============================================================',
+            `  ${UI_TEXT[lang].heroTitle.toUpperCase()}`,
+            `  ${UI_TEXT[lang].heroSubtitle}`,
+            '==============================================================',
+            ''
+          ];
+          sections.forEach((sec) => {
+            lines.push(sec.title.toUpperCase());
+            lines.push('--------------------------------------------------------------');
+            EXPLORE_CONTENT[sec.key].forEach((item) => {
+              lines.push(`• ${item.title[lang]}: ${item.summary[lang]}`);
+              lines.push(`  Fun Fact: ${item.detail[lang]}`);
+            });
+            lines.push('');
+          });
+          lines.push('==============================================================');
+          lines.push(`${isEs ? 'Creado por' : 'Created by'}: ${CREATOR_CONFIG.name}`);
+          lines.push(`${isEs ? 'Portafolio' : 'Portfolio'}: ${CREATOR_CONFIG.portfolioUrl}`);
+          lines.push('==============================================================');
+
+          blob = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' });
+          filename = isEs ? 'Guia_San_Vicente_y_las_Granadinas.txt' : 'Saint_Vincent_and_the_Grenadines_Guide.txt';
+        }
+
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast(UI_TEXT[lang].toastDownloaded, '⬇️');
+      } catch (err) {
+        showToast('Download error.', '⚠️');
+      }
+    }
+
+    /**
+     * =========================================================================
+     * 13. CREATOR SHOWCASE & "VISITANTES" QR MODAL
+     * =========================================================================
+     */
+    function renderCreatorSection() {
+      document.getElementById('creator-name-heading').textContent = CREATOR_CONFIG.name;
+      document.getElementById('footer-creator-name').textContent = CREATOR_CONFIG.name;
+      document.getElementById('creator-initials-box').textContent = CREATOR_CONFIG.initials;
+      document.getElementById('creator-role-text').textContent =
+        currentLang === 'en' ? CREATOR_CONFIG.roleEN : CREATOR_CONFIG.roleES;
+
+      // Update modal portfolio CTA & QR image src
+      document.getElementById('modal-portfolio-btn').href = CREATOR_CONFIG.portfolioUrl || '#';
+      const qrImg = document.getElementById('visitantes-qr-img');
+      if (qrImg.getAttribute('data-loaded-src') !== CREATOR_CONFIG.qrImagePath) {
+        qrImg.setAttribute('data-loaded-src', CREATOR_CONFIG.qrImagePath);
+        qrImg.src = CREATOR_CONFIG.qrImagePath;
+      }
+
+      // Render configured social/project buttons dynamically
+      const linksGrid = document.getElementById('creator-links-grid');
+      const linkDefs = [
+        { url: CREATOR_CONFIG.portfolioUrl, icon: '🌐', label: UI_TEXT[currentLang].linkPortfolio, hover: 'hover:bg-svgBlue' },
+        { url: CREATOR_CONFIG.githubUrl, icon: '💻', label: UI_TEXT[currentLang].linkGithub, hover: 'hover:bg-svgGreen' },
+        { url: CREATOR_CONFIG.linkedinUrl, icon: '💼', label: UI_TEXT[currentLang].linkLinkedin, hover: 'hover:bg-sky-600' },
+        { url: CREATOR_CONFIG.instagramUrl, icon: '📸', label: UI_TEXT[currentLang].linkInstagram, hover: 'hover:bg-pink-600' }
+      ].filter((item) => item.url && item.url.trim() !== '');
+
+      linksGrid.innerHTML = linkDefs.map((l) => `
+        <a href="${l.url}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2.5 rounded-xl bg-slate-700/80 ${l.hover} text-white transition flex items-center justify-center gap-1.5">
+          <span>${l.icon}</span>
+          <span>${l.label}</span>
+        </a>
+      `).join('');
+    }
+
+    function handleQrImageError() {
+      const img = document.getElementById('visitantes-qr-img');
+      const fallback = document.getElementById('visitantes-qr-fallback');
+      img.classList.add('hidden');
+      fallback.classList.remove('hidden');
+    }
+
+    function openQrModal(tab = 'visitantes') {
+      const modal = document.getElementById('qr-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.getElementById('share-url-input').value = window.location.href;
+      switchQrModalTab(tab);
+    }
+
+    function closeQrModal() {
+      const modal = document.getElementById('qr-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function closeQrOnBackdrop(event) {
+      if (event.target.id === 'qr-modal') {
+        closeQrModal();
+      }
+    }
+
+    function switchQrModalTab(tab) {
+      const pVis = document.getElementById('modal-panel-visitantes');
+      const pShare = document.getElementById('modal-panel-share');
+      const bVis = document.getElementById('modal-tab-visitantes');
+      const bShare = document.getElementById('modal-tab-share');
+
+      if (tab === 'visitantes') {
+        pVis.classList.remove('hidden');
+        pShare.classList.add('hidden');
+        bVis.className = 'py-2 px-3 rounded-xl text-xs font-extrabold transition bg-qrCyan text-slate-950 shadow-sm';
+        bShare.className = 'py-2 px-3 rounded-xl text-xs font-extrabold transition text-slate-600 hover:text-slate-900';
+      } else {
+        pVis.classList.add('hidden');
+        pShare.classList.remove('hidden');
+        bShare.className = 'py-2 px-3 rounded-xl text-xs font-extrabold transition bg-svgBlue text-white shadow-sm';
+        bVis.className = 'py-2 px-3 rounded-xl text-xs font-extrabold transition text-slate-600 hover:text-slate-900';
+        document.getElementById('share-url-input').value = window.location.href;
+      }
+    }
+
+    function copyExpoLink() {
+      const input = document.getElementById('share-url-input');
+      input.value = window.location.href;
+      input.focus();
+      input.select();
+      input.setSelectionRange(0, 99999);
+      try {
+        const ok = document.execCommand('copy');
+        if (ok) {
+          showToast(UI_TEXT[currentLang].toastCopied, '📋');
+        } else {
+          showToast(UI_TEXT[currentLang].toastCopyError, '🔗');
+        }
+      } catch (err) {
+        showToast(UI_TEXT[currentLang].toastCopyError, '🔗');
+      }
+    }
+
+    /**
+     * =========================================================================
+     * 14. PURE HTML5 CANVAS CONFETTI CELEBRATION ENGINE
+     * =========================================================================
+     */
+    const confettiCanvas = document.getElementById('confetti-canvas');
+    const confettiCtx = confettiCanvas.getContext('2d');
+    let particles = [];
+    let confettiRaf = null;
+
+    function resizeConfetti() {
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeConfetti);
+
+    function launchConfetti() {
+      resizeConfetti();
+      const palette = ['#0072C6', '#FCD116', '#009E60', '#00C8F8', '#FFFFFF'];
+      particles = Array.from({ length: 100 }, () => ({
+        x: Math.random() * confettiCanvas.width,
+        y: Math.random() * -confettiCanvas.height * 0.55,
+        w: Math.random() * 9 + 5,
+        h: Math.random() * 6 + 4,
+        color: palette[Math.floor(Math.random() * palette.length)],
+        vx: (Math.random() - 0.5) * 4,
+        vy: Math.random() * 3.8 + 2.4,
+        angle: Math.random() * 360,
+        spin: (Math.random() - 0.5) * 11
+      }));
+
+      if (confettiRaf) cancelAnimationFrame(confettiRaf);
+      stepConfetti();
+    }
+
+    function stepConfetti() {
+      confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      let alive = 0;
+
+      particles.forEach((p) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.angle += p.spin;
+        if (p.y < confettiCanvas.height + 24) {
+          alive++;
+          confettiCtx.save();
+          confettiCtx.translate(p.x, p.y);
+          confettiCtx.rotate((p.angle * Math.PI) / 180);
+          confettiCtx.fillStyle = p.color;
+          confettiCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          confettiCtx.restore();
+        }
+      });
+
+      if (alive > 0) {
+        confettiRaf = requestAnimationFrame(stepConfetti);
+      } else {
+        confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+        confettiRaf = null;
+      }
+    }
+
+    /**
+     * =========================================================================
+     * 15. INITIALIZATION ON WINDOW LOAD
+     * =========================================================================
+     */
+    window.onload = function () {
+      resizeConfetti();
+      setLanguage('en'); // Defaults to English for the expo
+      document.getElementById('share-url-input').value = window.location.href;
+    };
+  </script>
+</body>
+</html>
