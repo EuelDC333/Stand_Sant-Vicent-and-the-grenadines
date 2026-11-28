@@ -1,0 +1,19 @@
+{
+  "name": "Saint Vincent & the Grenadines Expo",
+  "short_name": "SVG Expo",
+  "description": "Guía interactiva, trivia y juegos sobre San Vicente y las Granadinas por Emmanuel Chacón.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#002674",
+  "theme_color": "#002674",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "192x192 512x512 any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
